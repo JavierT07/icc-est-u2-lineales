@@ -1,4 +1,4 @@
-package lineales;
+package stacks;
 
 import java.util.Stack;
 
