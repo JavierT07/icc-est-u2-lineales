@@ -69,7 +69,7 @@ public class StackEjemplos {
 
         stack.push(new Person(1, "Juan", 20));
         stack.push(new Person(2, "Maria", 22));
-        stack.push(new Person(3, "Ana", 25));
+        stack.push(new Person(3, "Anita", 25));
         stack.push(new Person(4, "Pedro", 27));
         stack.push(new Person(5, "Juan", 24));
         stack.push(new Person(6, "Javier", 19));
@@ -116,4 +116,5 @@ public class StackEjemplos {
             }else {
                 System.out.println("False");
         }
+    }
 }
