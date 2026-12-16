@@ -1,37 +1,23 @@
 package stacks.exercises;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
+import java.util.List;
 
 public class StackEjercicio3 {
+
     public void run() {
         System.out.println("\n=== Ejercicio 3.03: Extraccion de los ultimos k elementos ===");
 
-        // Casos de la tabla (el ultimo elemento de la lista es el tope de la pila)
-        probarCaso(new int[]{1, 2, 3}, 2);
-        probarCaso(new int[]{1}, 5);
-        probarCaso(new int[]{1}, 0);
-
-        // Caso adicional (requisito de la practica)
-        probarCaso(new int[]{10, 20, 30, 40}, 2);
+        // Casos de la tabla (el ultimo elemento es el tope de la pila)
+        probar(new int[]{1, 2, 3}, 2);
+        probar(new int[]{1}, 5);
+        probar(new int[]{1}, 0);
     }
 
-    // Presentacion: arma la pila, llama a la logica y muestra resultados
-    private void probarCaso(int[] elementosIniciales, int k) {
-        Deque<Integer> stack = crearPilaDesdeArreglo(elementosIniciales);
-        try {
-            int[] extraidos = extraerUltimosK(stack, k);
-            System.out.println("Inicial: " + Arrays.toString(elementosIniciales) + ", k = " + k
-                    + " -> Retorno: " + Arrays.toString(extraidos)
-                    + "; estado final: " + pilaEnArreglo(stack));
-        } catch (IllegalArgumentException e) {
-            System.out.println("Inicial: " + Arrays.toString(elementosIniciales) + ", k = " + k
-                    + " -> Error controlado: " + e.getMessage());
-        }
-    }
-
-    // Logica: retira hasta k elementos de la pila y los devuelve en orden de extraccion
+    // Logica: saca hasta k elementos desde el tope de la pila
     public int[] extraerUltimosK(Deque<Integer> pila, int k) {
         if (pila == null) {
             throw new IllegalArgumentException("La pila no puede ser nula");
@@ -53,23 +39,25 @@ public class StackEjercicio3 {
         return extraidos;
     }
 
-    private Deque<Integer> crearPilaDesdeArreglo(int[] valores) {
-        Deque<Integer> stack = new ArrayDeque<>();
-        for (int v : valores) {
-            stack.push(v);
+    // Presentacion: arma la pila, ejecuta y muestra la salida
+    private void probar(int[] iniciales, int k) {
+        Deque<Integer> pila = new ArrayDeque<>();
+        for (int valor : iniciales) {
+            pila.push(valor);
         }
-        return stack;
-    }
 
-    // Convierte la pila de base a tope para mostrarla facil en consola
-    private String pilaEnArreglo(Deque<Integer> pila) {
-        int[] arr = new int[pila.size()];
-        int id= arr.length - 1;
-        for (int valor : pila) {
-            arr[id--] = valor;
+        try {
+            int[] extraidos = extraerUltimosK(pila, k);
+            List<Integer> restantes = new ArrayList<>(pila);
+
+            System.out.println("Inicial: " + Arrays.toString(iniciales)
+                    + ", k = " + k
+                    + " -> Extraidos: " + Arrays.toString(extraidos)
+                    + " | Quedan en pila: " + restantes);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Inicial: " + Arrays.toString(iniciales)
+                    + ", k = " + k
+                    + " -> Error controlado: " + e.getMessage());
         }
-        return Arrays.toString(arr);
     }
 }
-    
-

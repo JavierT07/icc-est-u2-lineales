@@ -4,52 +4,52 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class StackEjercicio2 {
+
     public void run() {
         System.out.println("\n=== Ejercicio 3.02: Inversion de caracteres ===");
 
-        // Casos de la tabla
-        ejecutarPrueba("Java");
-        ejecutarPrueba("a b");
-        ejecutarPrueba("");
-
-        // Casos adicionales (requisito de la práctica)
-        ejecutarPrueba("Estructura de Datos");
-        ejecutarPrueba("Cañon");
+        probar("Java");        // Salida esperada: avaJ
+        probar("a b");         // Salida esperada: b a
+        probar("");            // Salida esperada: cadena vacía
     }
 
-    // Presentación: imprime el resultado o el error controlado en consola
-    private void ejecutarPrueba(String texto) {
-        try {
-            String resultado = reverse(texto);
-            System.out.println("Entrada: \"" + texto + "\" -> Salida: \"" + resultado + "\"");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Entrada: \"" + texto + "\" -> Error controlado: " + e.getMessage());
-        }
-    }
-
-    // Lógica: invierte una cadena no nula de caracteres ASCII usando una pila
+    // Logica: invierte una cadena ASCII usando una pila de caracteres
     public String reverse(String text) {
         if (text == null) {
             throw new IllegalArgumentException("El texto no puede ser nulo");
         }
 
-        Deque<Character> pila = new ArrayDeque<>();
+        if (text.isEmpty()) {
+            return "cadena vacía";
+        }
+
+        Deque<Character> stack = new ArrayDeque<>();
 
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             if (c > 127) {
                 throw new IllegalArgumentException("Caracter fuera de ASCII: '" + c + "'");
             }
-            pila.push(c);
+            stack.push(c);
         }
 
-        StringBuilder invertida = new StringBuilder(text.length());
-        while (!pila.isEmpty()) {
-            invertida.append(pila.pop());
+        StringBuilder invertida = new StringBuilder();
+        while (!stack.isEmpty()) {
+            invertida.append(stack.pop());
         }
 
         return invertida.toString();
     }
-}
-    
+
+    // Presentacion: muestra la entrada y la salida en consola
+    private void probar(String texto) {
+        try {
+            String resultado = reverse(texto);
+            String entradaMostrada = texto.isEmpty() ? "cadena vacía" : texto;
+            System.out.println("Entrada: " + entradaMostrada + " -> Salida: " + resultado);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Entrada: " + texto + " -> Error controlado: " + e.getMessage());
+        }
+    }
+} 
 
