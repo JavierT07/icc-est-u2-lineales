@@ -1,4 +1,5 @@
 import stacks.StacksEjemplos;
+import stacks.StacksEjercicios;
 import stacks.demos.StacksDemos;
 
 public class App {
@@ -8,6 +9,8 @@ public class App {
 
        StacksDemos stacksDemos = new StacksDemos();
        System.out.println(stacksDemos);
+       StacksEjercicios stacksEjercicios = new StacksEjercicios();
+       stacksEjercicios.runAll();
     
     }
 }
