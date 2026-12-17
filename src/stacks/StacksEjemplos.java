@@ -7,7 +7,7 @@ import models.Person;
 
 public class StacksEjemplos {
 
-   /*  public StacksEjemplos (){
+    public StacksEjemplos (){
         runEjemplo1();
         runEjemplo2();
         runEjemplo3();
@@ -116,5 +116,5 @@ public class StacksEjemplos {
             }else {
                 System.out.println("False");
         }
-    }*/
+    }
 }

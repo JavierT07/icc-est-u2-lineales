@@ -9,23 +9,15 @@ import java.util.List;
 public class StackEjercicio3 {
 
     public void run() {
-        System.out.println("\n=== Ejercicio 3.03: Extraccion de los ultimos k elementos ===");
+        System.out.println("\n--- Ejercicio 3.03: Extraccion de los ultimos k elementos ------");
 
-        // Casos de la tabla (el ultimo elemento es el tope de la pila)
         probar(new int[]{1, 2, 3}, 2);
         probar(new int[]{1}, 5);
         probar(new int[]{1}, 0);
     }
 
-    // Logica: saca hasta k elementos desde el tope de la pila
     public int[] extraerUltimosK(Deque<Integer> pila, int k) {
-        if (pila == null) {
-            throw new IllegalArgumentException("La pila no puede ser nula");
-        }
-        if (k < 0) {
-            throw new IllegalArgumentException("k no puede ser negativo");
-        }
-        if (k == 0 || pila.isEmpty()) {
+        if (pila == null || k <= 0 || pila.isEmpty()) {
             return new int[0];
         }
 
@@ -39,25 +31,16 @@ public class StackEjercicio3 {
         return extraidos;
     }
 
-    // Presentacion: arma la pila, ejecuta y muestra la salida
     private void probar(int[] iniciales, int k) {
-        Deque<Integer> pila = new ArrayDeque<>();
+        Deque<Integer> stack = new ArrayDeque<>();
         for (int valor : iniciales) {
-            pila.push(valor);
+            stack.push(valor);
         }
 
-        try {
-            int[] extraidos = extraerUltimosK(pila, k);
-            List<Integer> restantes = new ArrayList<>(pila);
+        int[] extraidos = extraerUltimosK(stack, k);
+        List<Integer> restantes = new ArrayList<>(stack);
 
-            System.out.println("Inicial: " + Arrays.toString(iniciales)
-                    + ", k = " + k
-                    + " -> Extraidos: " + Arrays.toString(extraidos)
-                    + " | Quedan en pila: " + restantes);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Inicial: " + Arrays.toString(iniciales)
-                    + ", k = " + k
-                    + " -> Error controlado: " + e.getMessage());
-        }
+        System.out.println("Retorno: " + Arrays.toString(extraidos)
+                + "; estado final: " + restantes);
     }
 }
